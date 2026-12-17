@@ -423,13 +423,21 @@ body {
 }
 
 .sync-toast {
-  margin-bottom: 18px;
-  padding: 10px 14px;
-  border-radius: var(--radius-sm);
-  background: var(--surface);
-  border: 1px solid var(--border);
+  position: fixed;
+  left: 50%;
+  bottom: max(22px, calc(14px + env(safe-area-inset-bottom)));
+  transform: translateX(-50%);
+  z-index: 70;
+  max-width: calc(100vw - 32px);
+  padding: 11px 16px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--bg);
   font-size: 13.5px;
-  color: var(--ink-secondary);
+  font-weight: 500;
+  line-height: 1.4;
+  text-align: center;
+  box-shadow: var(--shadow-lg);
 }
 
 /* Skeleton Loader */
@@ -640,6 +648,7 @@ body {
 
 .markdown-body table {
   width: 100%;
+  min-width: 560px;
   border-collapse: collapse;
   font-family: var(--font-sans);
   font-size: 13.5px;
@@ -652,6 +661,15 @@ body {
   text-align: left;
   border-bottom: 1px solid var(--border);
   vertical-align: top;
+}
+
+.markdown-body td:nth-child(1),
+.markdown-body td:nth-child(2) {
+  white-space: nowrap;
+}
+
+.markdown-body td:nth-child(3) {
+  min-width: 190px;
 }
 
 .markdown-body th {
