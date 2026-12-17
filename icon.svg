@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180">
+  <rect width="180" height="180" rx="40" fill="#1C1B19" />
+  <rect x="14" y="14" width="152" height="152" rx="30" fill="none" stroke="#9E472A" stroke-width="3" opacity="0.85" />
+  <text x="90" y="96" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="52" font-weight="700" letter-spacing="4" fill="#FAF8F4">ZPD</text>
+  <line x1="56" y1="114" x2="124" y2="114" stroke="#D68A66" stroke-width="2.5" stroke-linecap="round" />
+  <text x="90" y="136" text-anchor="middle" font-family="'PingFang SC', 'Noto Serif SC', sans-serif" font-size="16" font-weight="600" letter-spacing="5" fill="#C9C2B6">晨读</text>
+</svg>

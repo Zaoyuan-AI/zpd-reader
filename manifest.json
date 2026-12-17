@@ -1,0 +1,21 @@
+{
+  "name": "ZPD 晨读",
+  "short_name": "ZPD 晨读",
+  "description": "私有 GitHub 认知拓展深度阅读器",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#FAF8F4",
+  "theme_color": "#FAF8F4",
+  "icons": [
+    {
+      "src": "./apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
