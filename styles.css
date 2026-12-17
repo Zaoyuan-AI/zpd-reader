@@ -83,11 +83,15 @@ html {
   background: var(--bg);
   color: var(--ink);
   scroll-behavior: smooth;
+  overflow-x: clip;
+  max-width: 100%;
 }
 
 body {
   margin: 0;
   min-height: 100dvh;
+  max-width: 100%;
+  overflow-x: clip;
   background: var(--bg);
   color: var(--ink);
   font-family: var(--font-sans);
@@ -350,6 +354,9 @@ body {
   position: sticky;
   top: 0;
   z-index: 30;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
   padding-top: env(safe-area-inset-top);
   background: var(--bg);
   background: color-mix(in srgb, var(--bg) 90%, transparent);
@@ -359,39 +366,48 @@ body {
 }
 
 .topbar-inner {
+  width: 100%;
   max-width: 820px;
   margin: 0 auto;
   height: var(--topbar-height);
-  padding: 0 12px;
-  display: flex;
+  padding: 0 10px;
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr) auto;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
 }
 
 .topbar-title-btn {
-  flex: 1;
+  display: block;
+  width: 100%;
   min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
   border: none;
   background: transparent;
   color: inherit;
   text-align: left;
   padding: 4px 6px;
   cursor: pointer;
-  display: flex;
-  flex-direction: column;
-  gap: 1px;
   -webkit-tap-highlight-color: transparent;
 }
 
 .topbar-kicker {
+  display: block;
+  width: 100%;
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.08em;
   color: var(--accent);
   text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .topbar-title {
+  display: block;
+  width: 100%;
   font-size: 14px;
   font-weight: 600;
   color: var(--ink);
@@ -403,6 +419,7 @@ body {
 .topbar-actions {
   display: flex;
   align-items: center;
+  flex-shrink: 0;
   gap: 2px;
 }
 
@@ -410,7 +427,14 @@ body {
    Main Reader Surface
    ========================================================================== */
 
+.app-shell {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
 .reader-main {
+  width: 100%;
   max-width: var(--measure);
   margin: 0 auto;
   padding: 28px 20px max(72px, calc(40px + env(safe-area-inset-bottom)));
