@@ -343,9 +343,9 @@
     md = md.replace(/\$\$([\s\S]+?)\$\$/g, (_, expr) => pushMath(expr, true));
     md = md.replace(/\\\[([\s\S]+?)\\\]/g, (_, expr) => pushMath(expr, true));
 
-    // Inline math: \(...\) and $...$ (avoiding escaped \$ and currency like $100)
+    // Inline math: \(...\) and $...$ (avoiding escaped \$ and currency like $100; no lookbehind for universal Safari compatibility)
     md = md.replace(/\\\((.+?)\\\)/g, (_, expr) => pushMath(expr, false));
-    md = md.replace(/(?<!\\)\$([^\s$](?:[^$\n]*?[^\s$])?)\$(?!\d)/g, (_, expr) => pushMath(expr, false));
+    md = md.replace(/(^|[^\\])\$([^\s$](?:[^$\n]*?[^\s$])?)\$(?!\d)/g, (_, lead, expr) => `${lead}${pushMath(expr, false)}`);
 
     // Restore code tokens before marked parses Markdown
     md = md.replace(/@@CODE_(?:BLOCK|INLINE)_(\d+)@@/g, (_, idx) => codeTokens[Number(idx)]);

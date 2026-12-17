@@ -351,6 +351,7 @@ body {
   top: 0;
   z-index: 30;
   padding-top: env(safe-area-inset-top);
+  background: var(--bg);
   background: color-mix(in srgb, var(--bg) 90%, transparent);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
